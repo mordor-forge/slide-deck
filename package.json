@@ -1,0 +1,20 @@
+{
+  "name": "slide-deck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code skill for generating slide presentations from natural language using Marp",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "bash scripts/build.sh"
+  },
+  "dependencies": {
+    "@marp-team/marp-cli": "^4.1.1"
+  },
+  "optionalDependencies": {
+    "@mermaid-js/mermaid-cli": "^11.4.2"
+  }
+}

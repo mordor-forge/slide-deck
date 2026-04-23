@@ -1,0 +1,5 @@
+node_modules/
+themes/generated/*
+!themes/generated/.gitkeep
+themes/overlays/*/logos.mjs
+*.processed.md
