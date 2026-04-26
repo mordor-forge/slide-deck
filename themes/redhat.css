@@ -1,0 +1,20 @@
+/* @theme redhat */
+@import url('./_base.css');
+@import url('https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@400;600;800&family=Red+Hat+Text:wght@400;600&family=Red+Hat+Mono:wght@400;700&display=swap');
+
+section {
+  --bg-primary: #000000;
+  --bg-secondary: #1f1f1f;
+  --bg-surface: #292929;
+  --text-primary: #ffffff;
+  --text-secondary: #c7c7c7;
+  --text-muted: #a3a3a3;
+  --accent: #ee0000;
+  --accent-light: #f56e6e;
+  --accent-dark: #a60000;
+  --font-heading: 'Red Hat Display', sans-serif;
+  --font-body: 'Red Hat Text', sans-serif;
+  --font-mono: 'Red Hat Mono', monospace;
+  --border-subtle: #383838;
+  --border-accent: var(--accent);
+}

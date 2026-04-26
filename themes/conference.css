@@ -1,0 +1,32 @@
+/* @theme conference */
+@import url('./_base.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&family=JetBrains+Mono:wght@400;700&display=swap');
+
+section {
+  --bg-primary: #000000;
+  --bg-secondary: #111111;
+  --bg-surface: #1a1a1a;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #777777;
+  --accent: #ff6b35;
+  --accent-light: #ff8c5a;
+  --accent-dark: #e55a2b;
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --border-subtle: #333333;
+  --border-accent: var(--accent);
+}
+
+section h1 {
+  font-size: 3.5rem;
+}
+
+section h2 {
+  font-size: 2.5rem;
+}
+
+section.stat .big-number {
+  font-size: 8rem;
+}

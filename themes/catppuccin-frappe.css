@@ -1,0 +1,20 @@
+/* @theme catppuccin-frappe */
+@import url('./_base.css');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap');
+
+section {
+  --bg-primary: #303446;
+  --bg-secondary: #292c3c;
+  --bg-surface: #414559;
+  --text-primary: #c6d0f5;
+  --text-secondary: #b5bfe2;
+  --text-muted: #737994;
+  --accent: #8caaee;
+  --accent-light: #babbf1;
+  --accent-dark: #85c1dc;
+  --font-heading: 'Inter', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --border-subtle: #51576d;
+  --border-accent: var(--accent);
+}

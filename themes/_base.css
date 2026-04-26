@@ -1,0 +1,641 @@
+/* ===========================================================
+   _base.css — Structural layout for all slide types.
+   Uses CSS custom properties defined by theme files.
+   Not a standalone Marp theme (no @theme comment).
+   =========================================================== */
+
+/* ----- Reset & Slide Container ----- */
+
+section {
+  width: 1280px;
+  height: 720px;
+  display: flex;
+  flex-direction: column;
+  padding: 60px 72px;
+  box-sizing: border-box;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.6;
+  position: relative;
+  overflow: hidden;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  top: -120px;
+  right: -120px;
+  width: 400px;
+  height: 400px;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
+  pointer-events: none;
+  z-index: 0;
+}
+
+section > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ----- Typography ----- */
+
+h1 {
+  font-family: var(--font-heading);
+  font-size: 2.4rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 16px 0;
+  line-height: 1.2;
+}
+
+h2 {
+  font-family: var(--font-heading);
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 12px 0;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: var(--font-heading);
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+}
+
+p {
+  margin: 0 0 12px 0;
+  color: var(--text-secondary);
+}
+
+em {
+  color: var(--accent);
+  font-style: italic;
+}
+
+strong {
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+a:hover {
+  color: var(--accent-light);
+}
+
+ul, ol {
+  margin: 0 0 12px 0;
+  padding-left: 28px;
+  color: var(--text-secondary);
+}
+
+li {
+  margin-bottom: 6px;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  background: var(--bg-secondary);
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: var(--accent);
+}
+
+pre {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 20px 24px;
+  margin: 0;
+  overflow-x: auto;
+  line-height: 1.5;
+}
+
+pre code {
+  background: none;
+  padding: 0;
+  border-radius: 0;
+  color: var(--text-secondary);
+}
+
+/* Syntax highlighting — Marp uses hljs classes but ships no theme CSS.
+   Colors use the theme's palette via custom properties where possible. */
+pre code .hljs-keyword,
+pre code .hljs-selector-tag,
+pre code .hljs-literal,
+pre code .hljs-section { color: var(--accent); }
+
+pre code .hljs-string,
+pre code .hljs-template-variable { color: var(--accent-light); font-style: italic; }
+
+pre code .hljs-type,
+pre code .hljs-built_in,
+pre code .hljs-title,
+pre code .hljs-class .hljs-title { color: var(--accent-dark, var(--accent)); }
+
+pre code .hljs-number,
+pre code .hljs-symbol { color: #b5cea8; }
+
+pre code .hljs-function,
+pre code .hljs-params { color: var(--text-primary); }
+
+pre code .hljs-comment,
+pre code .hljs-quote { color: var(--text-muted); font-style: italic; }
+
+pre code .hljs-attr,
+pre code .hljs-attribute { color: var(--accent-light); }
+
+pre code .hljs-meta { color: var(--text-muted); }
+
+pre code .hljs-deletion { color: #f44747; }
+pre code .hljs-addition { color: #4ec9b0; }
+
+/* ----- Shared Components ----- */
+
+.slide-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 12px;
+}
+
+.breadcrumb {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 500;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: var(--bg-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.tag.accent {
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.attribution {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: auto;
+}
+
+.source {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-top: auto;
+}
+
+.logo-footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+.rh-logo {
+  height: 32px;
+  width: auto;
+}
+
+.rh-logo.small {
+  height: 24px;
+}
+
+.rh-logo.large {
+  height: 48px;
+}
+
+/* ----- section.title ----- */
+
+section.title {
+  justify-content: flex-start;
+  padding-top: 80px;
+}
+
+section.title h1 {
+  font-size: 3rem;
+  margin-bottom: 16px;
+}
+
+section.title p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+section.title .tags {
+  margin-top: 24px;
+}
+
+section.title .attribution {
+  position: absolute;
+  bottom: 48px;
+  left: 72px;
+}
+
+/* ----- section.content ----- */
+
+section.content {
+  justify-content: flex-start;
+  gap: 0;
+}
+
+section.content h1,
+section.content h2 {
+  margin-bottom: 24px;
+}
+
+/* ----- section.stat ----- */
+
+section.stat {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+section.stat .big-number {
+  font-size: 6rem;
+  font-weight: 800;
+  color: var(--accent);
+  line-height: 1;
+  margin-bottom: 16px;
+  font-family: var(--font-heading);
+}
+
+section.stat h2 {
+  font-size: 1.6rem;
+  color: var(--text-secondary);
+}
+
+section.stat p {
+  max-width: 640px;
+  color: var(--text-muted);
+}
+
+/* ----- section.quote ----- */
+
+section.quote {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 100px;
+}
+
+section.quote blockquote {
+  border: none;
+  margin: 0;
+  padding: 0;
+  position: relative;
+  max-width: 900px;
+}
+
+section.quote blockquote::before {
+  content: "\201C";
+  font-size: 8rem;
+  font-family: var(--font-heading);
+  color: var(--accent);
+  opacity: 0.3;
+  position: absolute;
+  top: -60px;
+  left: -30px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+section.quote blockquote p {
+  font-size: 1.6rem;
+  font-style: italic;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+section.quote .attribution {
+  margin-top: 24px;
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-style: normal;
+}
+
+/* ----- section.comparison ----- */
+
+section.comparison {
+  justify-content: flex-start;
+}
+
+section.comparison h2 {
+  margin-bottom: 24px;
+}
+
+.compare {
+  display: flex;
+  gap: 0;
+  flex: 1;
+  align-items: stretch;
+}
+
+.compare-col {
+  flex: 1;
+  padding: 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+}
+
+.compare-col h3 {
+  margin-bottom: 16px;
+}
+
+.compare-col.preferred {
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg-secondary));
+  border-color: var(--accent);
+}
+
+.compare-vs {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* ----- section.architecture ----- */
+
+section.architecture {
+  justify-content: flex-start;
+}
+
+section.architecture h2 {
+  margin-bottom: 24px;
+}
+
+.arch-flow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  flex-wrap: wrap;
+  flex: 1;
+}
+
+.arch-box {
+  padding: 20px 24px;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  text-align: center;
+  min-width: 140px;
+}
+
+.arch-box h3 {
+  margin-bottom: 4px;
+  font-size: 1rem;
+}
+
+.arch-box p {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+.arch-box.highlight {
+  background: color-mix(in srgb, var(--accent) 5%, var(--bg-secondary));
+  border-color: var(--accent);
+}
+
+.arch-arrow {
+  font-size: 1.5rem;
+  color: var(--accent);
+  padding: 0 12px;
+  font-weight: 700;
+}
+
+/* ----- section.diagram ----- */
+
+section.diagram {
+  justify-content: center;
+  align-items: center;
+}
+
+section.diagram h2 {
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+section.diagram > p {
+  width: 100%;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+section.diagram > p > img {
+  display: block;
+  margin: 0 auto;
+}
+
+section.diagram img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-height: 480px;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+/* ----- section.image ----- */
+
+section.image {
+  justify-content: center;
+  align-items: center;
+}
+
+.media-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.slide-media {
+  max-height: 480px;
+  max-width: 100%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+}
+
+.media-caption {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+  font-style: italic;
+}
+
+/* ----- section.code ----- */
+
+section.code {
+  justify-content: flex-start;
+  padding-bottom: 40px;
+}
+
+section.code h2 {
+  margin-bottom: 16px;
+}
+
+.file-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  padding: 6px 16px;
+  border-radius: 6px 6px 0 0;
+  border: 1px solid var(--border-subtle);
+  border-bottom: none;
+  margin-bottom: -1px;
+  position: relative;
+  z-index: 2;
+}
+
+section.code pre {
+  flex: 1;
+  background: var(--bg-surface);
+  border-radius: 0 8px 8px 8px;
+  overflow-y: auto;
+}
+
+/* ----- section.thankyou ----- */
+
+section.thankyou {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+section.thankyou h1 {
+  font-size: 3.5rem;
+  margin-bottom: 16px;
+}
+
+section.thankyou p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+}
+
+section.thankyou .logo-footer {
+  justify-content: center;
+  margin-top: 32px;
+}
+
+/* ----- Responsive ----- */
+
+@media (max-width: 768px) {
+  section {
+    padding: 32px 40px;
+    font-size: 16px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  h2 {
+    font-size: 1.4rem;
+  }
+
+  section.title h1 {
+    font-size: 2.2rem;
+  }
+
+  section.title .attribution {
+    left: 40px;
+    bottom: 32px;
+  }
+
+  section.stat .big-number {
+    font-size: 4rem;
+  }
+
+  section.quote {
+    padding: 32px 48px;
+  }
+
+  section.quote blockquote p {
+    font-size: 1.2rem;
+  }
+
+  section.quote blockquote::before {
+    font-size: 5rem;
+    top: -40px;
+    left: -16px;
+  }
+
+  .compare {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .compare-vs {
+    padding: 8px 0;
+  }
+
+  .arch-flow {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .arch-arrow {
+    transform: rotate(90deg);
+    padding: 4px 0;
+  }
+
+  section.diagram img,
+  .slide-media {
+    max-height: 320px;
+  }
+
+  section.thankyou h1 {
+    font-size: 2.4rem;
+  }
+}
